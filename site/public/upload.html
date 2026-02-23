@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Upload | AI Fashion Coordinator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bg-gradient-fashion {
+            background: linear-gradient(135deg, #0F172A 0%, #1e293b 100%);
+        }
+
+        .emerald-glow {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .upload-zone:hover {
+            background: rgba(16, 185, 129, 0.05);
+            border-color: #10B981;
+        }
+
+        @keyframes scan-vertical {
+            0% {
+                top: 0;
+            }
+
+            50% {
+                top: 100%;
+            }
+
+            100% {
+                top: 0;
+            }
+        }
+
+        .scan-line {
+            animation: scan-vertical 4s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-fashion text-slate-200 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-full px-8 py-3 px-6">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center emerald-glow">
+                    <span class="text-white font-bold text-sm">AI</span>
+                </div>
+                <span class="text-xl font-semibold tracking-tight text-white">Fashion <span
+                        class="italic text-emerald-400 font-bold font-serif">Coordinator</span></span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-medium tracking-wide">
+                <a href="index.html" class="hover:text-emerald-400 transition-colors">홈으로</a>
+                <a href="#" class="text-emerald-400">사진 업로드</a>
+            </div>
+            <div class="text-xs font-mono text-slate-500">STEP 01 / 03</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-40 pb-20 px-6">
+        <div class="max-w-4xl mx-auto space-y-12">
+
+            <!-- Header -->
+            <div class="text-center space-y-4">
+                <h1 class="text-5xl md:text-6xl text-white">사진을 <span
+                        class="text-emerald-400 italic font-serif">업로드</span>해 주세요</h1>
+                <p class="text-slate-400 max-w-lg mx-auto leading-relaxed">
+                    대표님의 고유한 매력을 찾기 위해 정면 사진이 필요해요. <br>
+                    영자 실장님이 꼼꼼하게 분석해 드릴게요! ✨
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8">
+                <!-- Upload Area -->
+                <div class="md:col-span-3 space-y-6">
+                    <input type="file" id="fileInput" class="hidden" accept="image/*">
+                    <div id="uploadZone"
+                        class="upload-zone relative glass rounded-3xl border-2 border-dashed border-slate-700 aspect-[4/5] flex flex-col items-center justify-center p-8 transition-all cursor-pointer overflow-hidden group">
+                        <!-- Digital Decoration -->
+                        <div class="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-emerald-500/50"></div>
+                        <div class="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-emerald-500/50"></div>
+                        <div class="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-emerald-500/50"></div>
+                        <div class="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-emerald-500/50">
+                        </div>
+
+                        <div id="uploadContent" class="text-center space-y-6 z-10 transition-all">
+                            <div
+                                class="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
+                                <svg class="w-10 h-10 text-emerald-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                </svg>
+                            </div>
+                            <div class="space-y-2">
+                                <p class="text-xl font-semibold text-white">클릭하거나 사진을 드래그하세요</p>
+                                <p class="text-sm text-slate-500 uppercase tracking-widest font-medium">JPEG, PNG (MAX
+                                    10MB)</p>
+                            </div>
+                        </div>
+
+                        <!-- Image Preview -->
+                        <img id="imagePreview" class="absolute inset-0 w-full h-full object-cover hidden">
+
+                        <!-- Mini Scan Line (Decoration) -->
+                        <div class="absolute left-0 right-0 h-1 w-full bg-emerald-500 opacity-20 shadow-[0_0_15px_#10B981] scan-line hidden"
+                            id="miniScan"></div>
+                    </div>
+                    <button id="startAnalysis"
+                        class="w-full bg-emerald-500 hover:bg-emerald-600 px-8 py-5 rounded-2xl text-white font-bold text-lg transition-all emerald-glow flex items-center justify-center gap-3">
+                        분석 시작하기
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Guidelines -->
+                <div class="md:col-span-2 space-y-6">
+                    <div class="glass rounded-3xl p-8 space-y-8">
+                        <h2 class="text-2xl text-white italic">Style Guide Tips</h2>
+
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-emerald-400">
+                                    01</div>
+                                <div class="space-y-1">
+                                    <p class="text-white font-semibold">밝은 조명을 사용하세요</p>
+                                    <p class="text-sm text-slate-500 leading-relaxed">피부 톤 분석을 위해 자연광이나 밝은 실내광이 가장 좋아요.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-emerald-400">
+                                    02</div>
+                                <div class="space-y-1">
+                                    <p class="text-white font-semibold">정면을 응시해 주세요</p>
+                                    <p class="text-sm text-slate-500 leading-relaxed">목선과 어깨 라인이 잘 보이도록 머리를 정리해 주시는 게 팁!
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-emerald-400">
+                                    03</div>
+                                <div class="space-y-1">
+                                    <p class="text-white font-semibold">단색 배경이면 더 정확해요</p>
+                                    <p class="text-sm text-slate-500 leading-relaxed">복잡한 배경보다는 흰 벽이나 심플한 배경이 좋습니다.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Preview Mockup -->
+                        <div class="relative pt-6 opacity-30">
+                            <div
+                                class="w-full h-32 border border-dashed border-slate-700 rounded-2xl flex items-center justify-center">
+                                <p class="text-xs tracking-tighter uppercase font-mono">Sample Analysis View</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/5 px-6">
+        <div class="max-w-7xl mx-auto flex justify-center">
+            <p class="text-slate-600 text-xs">© 2026 AI Fashion Coordinator. Powered by AI Studio.</p>
+        </div>
+    </footer>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay"
+        class="fixed inset-0 z-[100] bg-slate-900/90 backdrop-blur-xl flex flex-col items-center justify-center hidden">
+        <div
+            class="relative w-64 h-80 glass rounded-3xl overflow-hidden mb-12 animate-pulse border-2 border-emerald-500/30">
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 text-emerald-500/50">
+                <svg class="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                        d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
+                    </path>
+                </svg>
+                <div class="text-[10px] tracking-widest uppercase font-mono">Scanning Personal Profile...</div>
+            </div>
+            <!-- Dynamic Scan Line -->
+            <div class="absolute left-0 right-0 h-1 w-full bg-emerald-400 shadow-[0_0_30px_#10B981] scan-line"></div>
+        </div>
+        <div class="text-center space-y-3">
+            <h2 class="text-3xl text-white font-serif italic">AI 분석 중...</h2>
+            <p id="loadingText" class="text-emerald-400 font-medium tracking-tight">대표님만의 시그니처 컬러를 찾고 있습니다.</p>
+        </div>
+    </div>
+
+    <script>
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const uploadContent = document.getElementById('uploadContent');
+        const startBtn = document.getElementById('startAnalysis');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const loadingText = document.getElementById('loadingText');
+
+        // Always reset file input on page load to fix "back button" persistence
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+                // Force reset if page is loaded from history/back button
+                resetUpload();
+            }
+        });
+
+        function resetUpload() {
+            fileInput.value = '';
+            imagePreview.src = '';
+            imagePreview.classList.add('hidden');
+            uploadContent.classList.remove('opacity-0');
+            document.getElementById('miniScan').classList.add('hidden');
+            uploadZone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+        }
+
+        // Click to upload
+        uploadZone.addEventListener('click', () => {
+            fileInput.value = ''; // Clear value before opening to allow selecting same file
+            fileInput.click();
+        });
+
+        // Handle file select
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        // Handle Drag & Drop
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('border-emerald-500', 'bg-emerald-500/5');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+            handleFile(e.dataTransfer.files[0]);
+        });
+
+        function handleFile(file) {
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagePreview.src = e.target.result;
+                    imagePreview.classList.remove('hidden');
+                    uploadContent.classList.add('opacity-0');
+                    document.getElementById('miniScan').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Handle Start Analysis
+        startBtn.addEventListener('click', () => {
+            if (!imagePreview.src) {
+                alert('영자 실장님이 분석할 수 있도록 사진을 먼저 올려주세요! ✨');
+                return;
+            }
+
+            loadingOverlay.classList.remove('hidden');
+
+            const messages = [
+                "이미지 픽셀 스캐닝 작업 중...",
+                "피부 톤 및 베이스 컬러 분석 중...",
+                "대표님께 찰떡인 패션 실루엣 조합 중...",
+                "지그재그 실시간 트렌드 데이터 대조 중..."
+            ];
+
+            let i = 0;
+            const interval = setInterval(() => {
+                loadingText.innerText = messages[i];
+                i++;
+                if (i >= messages.length) {
+                    clearInterval(interval);
+                }
+            }, 700);
+
+            setTimeout(() => {
+                window.location.href = 'result.html';
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fashion Coordinator | 당신만의 AI 패션 실장님</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bg-gradient-fashion {
+            background: linear-gradient(135deg, #0F172A 0%, #1e293b 100%);
+        }
+
+        .emerald-glow {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-fashion text-slate-200 selection:bg-emerald-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-full px-8 py-3 px-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center emerald-glow">
+                    <span class="text-white font-bold text-sm">AI</span>
+                </div>
+                <span class="text-xl font-semibold tracking-tight text-white">Fashion <span
+                        class="italic text-emerald-400 font-bold font-serif">Coordinator</span></span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium tracking-wide">
+                <a href="#" class="hover:text-emerald-400 transition-colors">서비스 소개</a>
+                <a href="#" class="hover:text-emerald-400 transition-colors">분석 사례</a>
+                <a href="#" class="hover:text-emerald-400 transition-colors">고객 후기</a>
+            </div>
+            <a href="upload.html"
+                class="bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded-full text-white text-sm font-semibold transition-all emerald-glow">
+                시작하기
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div
+                    class="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold tracking-widest uppercase">
+                    AI Powered Personal Styling
+                </div>
+                <h1 class="text-6xl md:text-8xl text-white leading-tight">
+                    당신을 가장 <br>
+                    <span class="text-emerald-400 italic">완벽하게</span> <br>
+                    표현할 스타일
+                </h1>
+                <p class="text-lg text-slate-400 max-w-md leading-relaxed">
+                    AI 패션 코디네이터는 사진 한 장으로 당신의 퍼스널 컬러와 체형을 분석하여, 세상에 단 하나뿐인 스타일링을 제안합니다.
+                </p>
+                <div class="flex gap-4">
+                    <a href="upload.html"
+                        class="bg-white text-slate-900 px-8 py-4 rounded-full font-bold hover:bg-emerald-400 hover:text-white transition-all transform hover:scale-105">
+                        지금 분석 시작하기
+                    </a>
+                    <button class="glass px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all">
+                        더 알아보기
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative animate-float">
+                <div class="absolute -inset-4 bg-emerald-500 opacity-20 blur-2xl rounded-3xl"></div>
+                <div
+                    class="relative glass rounded-3xl overflow-hidden aspect-[4/5] flex items-center justify-center p-8">
+                    <!-- Placeholder for Fashion Scan -->
+                    <div
+                        class="w-full h-full border-2 border-dashed border-emerald-500/30 rounded-2xl flex flex-col items-center justify-center gap-4 text-emerald-400/50">
+                        <svg class="w-24 h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <p class="text-sm font-medium">Scanning Fashion Profile...</p>
+                    </div>
+                    <!-- Digital Scan Line Animation -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-500/10 to-transparent h-20 w-full animate-[scan_3s_linear_infinite]">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- How It Works -->
+    <section class="py-32 relative px-6">
+        <div class="max-w-7xl mx-auto text-center space-y-4 mb-20">
+            <h2 class="text-4xl md:text-5xl text-white italic">How It Works</h2>
+            <p class="text-slate-400">영자 실장님의 패션 분석은 이렇게 진행돼요!</p>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            <div class="glass p-10 rounded-3xl space-y-6 hover:border-emerald-500/50 transition-all">
+                <div class="text-4xl">📸</div>
+                <h3 class="text-2xl text-white">사진 업로드</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    본인의 전신 사진 또는 상반신 사진을 업로드해 주세요. 조명이 밝으면 분석이 더 정확해요!
+                </p>
+            </div>
+            <div class="glass p-10 rounded-3xl space-y-6 hover:border-emerald-500/50 transition-all">
+                <div class="text-4xl">🧠</div>
+                <h3 class="text-2xl text-white">AI 정밀 분석</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    피부 톤, 머리 색상, 체형 비율을 AI가 정밀 분석하여 퍼스널 컬러와 실루엣을 찾아냅니다.
+                </p>
+            </div>
+            <div class="glass p-10 rounded-3xl space-y-6 hover:border-emerald-500/50 transition-all">
+                <div class="text-4xl">✨</div>
+                <h3 class="text-2xl text-white">맞춤 스타일 제안</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    당신에게 최고의 어울림을 선사할 제품과 코디 조합, 그리고 전문가의 스타일링 팁을 드립니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-white/5 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <span class="text-xl font-semibold tracking-tight text-white">AI Fashion <span
+                        class="italic text-emerald-400">Coordinator</span></span>
+            </div>
+            <p class="text-slate-500 text-sm">© 2026 AI Fashion Coordinator. All rights reserved.</p>
+            <div class="flex gap-6 text-slate-500 lowercase text-xs tracking-widest">
+                <a href="#" class="hover:text-emerald-400 transition-colors">Instagram</a>
+                <a href="#" class="hover:text-emerald-400 transition-colors">Pinterest</a>
+                <a href="#" class="hover:text-emerald-400 transition-colors">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes scan {
+            from {
+                top: -100px;
+            }
+
+            to {
+                top: 100%;
+            }
+        }
+    </style>
+</body>
+
+</html>
